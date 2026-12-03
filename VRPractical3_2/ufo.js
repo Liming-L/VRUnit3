@@ -3,7 +3,8 @@ class UFO{
     this.x = x;
     this.y = y;
     this.z = z;
-    this.dy = (0.02);
+    this.dy = 0.02;
+    this.flag = false;
 
     this.obj=document.createElement("a-entity");
 
@@ -62,15 +63,34 @@ class UFO{
     this.obj.append(light4);
 
     this.obj.setAttribute("position",{x:x, y:y, z:z});
+
+    this.obj.setAttribute("class","ufo");
+
+    this.obj.addEventListener("click",()=>{
+      this.flag = true;
+    });
+
     scene.append(this.obj);
   }
 
   invade(){
-    this.y -= this.dy;
-    this.obj.setAttribute("position",{x:this.x, y:this.y, z:this.z});
+
+    if(this.flag){
+      this.y -= 0.3;
+    }
+    else{
+      this.y -= this.dy;
+    }
+
     if(this.y < 0){
       this.y = 0;
       this.dy = 0;
     }
+
+    this.obj.setAttribute("position",{
+      x:this.x,
+      y:this.y,
+      z:this.z
+    });
   }
 }
