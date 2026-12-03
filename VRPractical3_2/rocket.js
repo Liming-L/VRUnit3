@@ -4,8 +4,9 @@ class Rocket{
     this.y = y;
     this.z = z;
     this.dy = 0.05;
+    this.flag = false;
 
-   this.obj=document.createElement("a-entity");
+    this.obj=document.createElement("a-entity");
 
     let top=document.createElement("a-cone");
     top.setAttribute("radius-top", "0");
@@ -22,7 +23,7 @@ class Rocket{
     base.setAttribute("repeat","2 1");
     base.setAttribute("position","0 -1.5 -2");
     this.obj.append(base);
-    
+
     let bottom=document.createElement("a-cone");
     bottom.setAttribute("radius-top", "0");
     bottom.setAttribute("radius-bottom", "0.25");
@@ -34,14 +35,31 @@ class Rocket{
     this.obj.append(bottom);
 
     this.obj.setAttribute("position", {x:x, y:y, z:z});
+
+    this.obj.addEventListener("click",()=>{
+      this.flag = true;
+    });
+
     scene.append(this.obj);
   }
 
   fly(){
-    this.y += this.dy;
-    this.obj.setAttribute("position",{x:this.x, y:this.y, z:this.z})
-    if(this.y > 20){
-      this.y = 0;
+
+    if(this.flag){
+      this.y += 0.5;
     }
-  }
+    else{
+      this.y += this.dy;
+
+      if(this.y > 20){
+        this.y = 0;
+      }
+    }
+
+    this.obj.setAttribute("position",{
+      x:this.x,
+      y:this.y,
+      z:this.z
+    });
+}
 }
