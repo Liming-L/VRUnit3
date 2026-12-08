@@ -1,5 +1,5 @@
 let rnd = (l,u) => Math.random() * (u-l) + l
-let scene, camera, target, target2 ball, cones = [];
+let scene, camera, target, target2, ball, cones = [];
 
 window.addEventListener("DOMContentLoaded",function() {
   scene = document.querySelector("a-scene");
@@ -9,13 +9,13 @@ window.addEventListener("DOMContentLoaded",function() {
   target2 = document.querySelector("#target2");
   ball = document.querySelector("#ball");
   ball.x = -1;
-  ball.dx = -0.2;
-  
+  ball.dx = -0.01;
+
   setTimeout(loop,100);
 })
 
 function loop(){
-  
+
   ball.x += ball.dx;
   ball.object3D.position.x = ball.x
   let d1 = distance(ball, target);
