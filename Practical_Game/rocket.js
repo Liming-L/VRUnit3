@@ -1,12 +1,7 @@
-class Rocket{
-  constructor(x,y,z){
-    this.x = x;
-    this.y = y;
-    this.z = z;
-    this.dy = 0.05;
-    this.flag = false;
 
-    this.obj=document.createElement("a-entity");
+class Rocket{
+  constructor(){
+    this.obj = document.createElement("a-entity");
 
     let top=document.createElement("a-cone");
     top.setAttribute("radius-top", "0");
@@ -34,32 +29,30 @@ class Rocket{
     bottom.setAttribute("opacity","0.8");
     this.obj.append(bottom);
 
-    this.obj.setAttribute("position", {x:x, y:y, z:z});
+    let pos = camera.object3D.position;
+    this.obj.setAttribute("position",{x:pos.x,y:pos.y,z:pos.z});
+    scene.append(this.obj);
 
-    this.obj.addEventListener("click",()=>{
-      this.flag = true;
+    let theta = camera.object3D.rotation.y + Math.PI;
+    let phi = camera.object3D.rotation.x;
+
+    this.obj.setAttribute("rotation",{
+      x: 90 - phi * 180 / Math.PI,
+      y: theta * 180 / Math.PI,
+      z: 0
     });
 
-    scene.append(this.obj);
+    let v = 0.1;
+    let v_xz = v * Math.cos(phi);
+
+    this.dz = v_xz * Math.cos(theta);
+    this.dx = v_xz * Math.sin(theta);
+    this.dy = v * Math.sin(phi);
   }
 
   fly(){
-
-    if(this.flag){
-      this.y += 0.5;
-    }
-    else{
-      this.y += this.dy;
-
-      if(this.y > 20){
-        this.y = 0;
-      }
-    }
-
-    this.obj.setAttribute("position",{
-      x:this.x,
-      y:this.y,
-      z:this.z
-    });
-}
+    this.obj.object3D.position.x += this.dx;
+    this.obj.object3D.position.y += this.dy;
+    this.obj.object3D.position.z += this.dz;
+  }
 }

@@ -1,3 +1,4 @@
+
 class UFO{
   constructor(x,y,z){
     this.x = x;
@@ -79,12 +80,15 @@ class UFO{
       this.y -= 0.3;
     }
     else{
-      this.y -= this.dy;
-    }
+      this.y += this.dy;
 
-    if(this.y < 0){
-      this.y = 0;
-      this.dy = 0;
+      if(this.y > 30){
+        this.dy = -0.02;
+      }
+
+      if(this.y < 20){
+        this.dy = 0.02;
+      }
     }
 
     this.obj.setAttribute("position",{
